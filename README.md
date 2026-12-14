@@ -2,16 +2,19 @@
 
 A privacy-first student planner prototype built with HTML, CSS, JavaScript and Capacitor.
 
-## Features
+## Included features
 - Daily tasks saved locally on the device
-- Calendar completion status: green (all), yellow (some), red (none)
-- Focus timer with configurable duration
-- In-app PIN lock
-- Theme colour customization and dark mode
-- App selection list for focus planning (does not forcibly block other apps)
+- Calendar status: green (all tasks complete), yellow (some complete), red (none complete)
+- Focus timer with 25, 45 and 60 minute options
+- In-app PIN screen lock
+- Accent colour choices and dark appearance
+- Selectable distraction-reminder list
 
-## Build
-Pushes to main trigger the Android debug APK workflow. Download the APK from the workflow's Artifacts section.
+## Build an Android APK
+Every push to `main` starts the **Build Android APK** GitHub Actions workflow. Open the repository's Actions tab, select the latest successful run, and download the `suru-day-planner-debug-apk` artifact.
 
-## Important Android limitation
-Android does not allow an ordinary app to silently lock or unlock arbitrary other apps. The app-selection feature is a focus list only; it does not intercept other apps. Do not grant accessibility or device-admin permissions to imitate this capability.
+## Important limitations
+- The distraction list is a reminder only. It does not block other installed apps.
+- The PIN protects the planner screen only; it is not a device-wide lock or biometric lock.
+- This is a debug APK for testing, not a Play Store release.
+- The APK still needs to be installed and tested on a physical Android device.

@@ -22,7 +22,7 @@ import java.util.Set;
 public class FocusBlockerService extends AccessibilityService {
     private static FocusBlockerService instance;
     private WindowManager windowManager;
-    private View blockerView;
+    private View blockerView;\n    private TextView timerView;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private String currentPackage = "";
     private final Runnable ticker = new Runnable() {
@@ -69,7 +69,7 @@ public class FocusBlockerService extends AccessibilityService {
         TextView mark=new TextView(this); mark.setText("s."); mark.setTextColor(Color.rgb(124,211,164)); mark.setTextSize(42); mark.setTypeface(Typeface.DEFAULT,Typeface.BOLD); mark.setGravity(Gravity.CENTER);
         TextView title=new TextView(this); title.setText("Focus session active"); title.setTextColor(Color.WHITE); title.setTextSize(25); title.setTypeface(Typeface.DEFAULT,Typeface.BOLD); title.setGravity(Gravity.CENTER); title.setPadding(0,24,0,10);
         TextView body=new TextView(this); body.setText("This app is on your focus list. Your other apps are still available."); body.setTextColor(Color.LTGRAY); body.setTextSize(15); body.setGravity(Gravity.CENTER); body.setPadding(0,0,0,22);
-        TextView timer=new TextView(this); timer.setTag("timer"); timer.setTextColor(Color.rgb(124,211,164)); timer.setTextSize(22); timer.setGravity(Gravity.CENTER); timer.setPadding(0,0,0,26);
+        TextView timer=new TextView(this); timerView=timer; timer.setTextColor(Color.rgb(124,211,164)); timer.setTextSize(22); timer.setGravity(Gravity.CENTER); timer.setPadding(0,0,0,26);
         Button open=new Button(this); open.setText("Open Suru to end with PIN");
         open.setOnClickListener(v->{ Intent i=getPackageManager().getLaunchIntentForPackage(getPackageName()); if(i!=null){i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_SINGLE_TOP);startActivity(i);} });
         panel.addView(mark); panel.addView(title); panel.addView(body); panel.addView(timer); panel.addView(open);

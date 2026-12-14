@@ -25,7 +25,7 @@ public class FocusBlockerPlugin extends Plugin {
                 list.put(item);
             } catch (Exception ignored) {}
         }
-        call.resolve(new JSObject().put("apps", list));
+        JSObject result = new JSObject(); result.put("apps", list); call.resolve(result);
     }
 
     @PluginMethod public void getPermissions(PluginCall call) {
@@ -33,7 +33,7 @@ public class FocusBlockerPlugin extends Plugin {
         String component = getContext().getPackageName() + "/" + FocusBlockerService.class.getName();
         boolean accessibility = enabled != null && enabled.toLowerCase().contains(component.toLowerCase());
         boolean overlay = android.provider.Settings.canDrawOverlays(getContext());
-        call.resolve(new JSObject().put("accessibilityEnabled", accessibility).put("overlayAllowed", overlay));
+        JSObject result = new JSObject(); result.put("accessibilityEnabled", accessibility); result.put("overlayAllowed", overlay); call.resolve(result);
     }
 
     @PluginMethod public void openAccessibilitySettings(PluginCall call) {
@@ -63,18 +63,18 @@ public class FocusBlockerPlugin extends Plugin {
             .putStringSet("blockedPackages", selected)
             .putLong("activeUntil", System.currentTimeMillis() + minutes*60_000L)
             .putBoolean("active", true).apply();
-        call.resolve(new JSObject().put("active", true).put("activeUntil", System.currentTimeMillis()+minutes*60_000L));
+        JSObject result = new JSObject(); result.put("active", true); result.put("activeUntil", System.currentTimeMillis()+minutes*60_000L); call.resolve(result);
     }
 
     @PluginMethod public void stopFocus(PluginCall call) {
         getContext().getSharedPreferences("SuruBlocker",0).edit().putBoolean("active",false).remove("activeUntil").apply();
         FocusBlockerService.clearOverlay();
-        call.resolve(new JSObject().put("active",false));
+        JSObject result = new JSObject(); result.put("active",false); call.resolve(result);
     }
 
     @PluginMethod public void getFocusStatus(PluginCall call) {
         android.content.SharedPreferences p=getContext().getSharedPreferences("SuruBlocker",0);
         boolean active=p.getBoolean("active",false) && p.getLong("activeUntil",0)>System.currentTimeMillis();
-        call.resolve(new JSObject().put("active",active).put("activeUntil",p.getLong("activeUntil",0)));
+        JSObject result = new JSObject(); result.put("active",active); result.put("activeUntil",p.getLong("activeUntil",0)); call.resolve(result);
     }
 }

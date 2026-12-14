@@ -31,6 +31,8 @@ jobs:
         run: npx cap add android
       - name: Sync Android project
         run: npx cap sync android
+      - name: Install native focus blocker
+        run: node scripts/install-android-blocker.mjs
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug

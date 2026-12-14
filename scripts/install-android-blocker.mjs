@@ -22,7 +22,7 @@ let manifest=fs.readFileSync(manifestPath,'utf8');
 if(!manifest.includes('FocusBlockerService')) {
   manifest=manifest.replace('<manifest', '<manifest');
   manifest=manifest.replace('<application', '<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />\n    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />\n    <application');
-  manifest=manifest.replace('</application>', `    <service android:name=".FocusBlockerService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="false" android:label="Suru focus blocker">
+  manifest=manifest.replace('</application>', `    <service android:name=".FocusBlockerService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true" android:label="Suru focus blocker">
             <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
             <meta-data android:name="android.accessibilityservice" android:resource="@xml/focus_blocker_accessibility" />
         </service>
